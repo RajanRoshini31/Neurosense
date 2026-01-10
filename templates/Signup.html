@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSense - Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg,  #fdf2f8 0%, #f8fafc 20%, #fef7ff 40%,#db2777);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #1e293b;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        
+        .neural-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .neural-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, #00d4ff 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, #ff6b6b 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, #4ecdc4 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #45b7d1 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, #96ceb4 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #db2777, #be185d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color:  #be185d;
+            transform: translateY(-2px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #db2777, #be185d);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color:  #be185d;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #signup-section {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .signup-container h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background:linear-gradient(135deg, #db2777, #be185d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .signup-container p {
+            margin-bottom: 2rem;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color:  #be185d;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #db2777, #be185d);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            background:linear-gradient(135deg, #db2777, #be185d);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .form-footer a {
+            color:  #be185d;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color:  #be185d;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: #388e3c;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .alert-danger {
+            background: rgba(244, 67, 54, 0.1);
+            color: #d32f2f;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .alert-info {
+            background: rgba(102, 126, 234, 0.1);
+            color:  #be185d;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .step-container {
+            display: none;
+        }
+
+        .step-container.active {
+            display: block;
+        }
+
+        .verification-inputs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .verification-inputs input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .verification-inputs input:focus {
+            outline: none;
+            border-color:  #be185d;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.05);
+        }
+
+        .timer {
+            margin: 1rem 0;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .resend-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color:  #be185d;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .resend-link:hover {
+            text-decoration: underline;
+        }
+
+        .brain-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg,#fef7ff #db2777);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: brainPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes brainPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .success-message {
+            color:  #be185d;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .signup-container {
+                padding: 1.5rem;
+            }
+
+            .verification-inputs input {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neural-bg"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">NeuroSense</div>
+            <ul>
+                <li><a href="{{ url_for('pre_neurosense') }}">Home</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('signup') }}" class="active">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="signup-section">
+            <div class="signup-container">
+                <div class="brain-icon">🧠</div>
+                
+                <!-- Step 1: Email Input -->
+                <div id="step1" class="step-container active">
+                    <h1>Join NeuroSense</h1>
+                    <p>Start your journey to better brain health with AI-powered cognitive enhancement</p>
+                    <div id="email-alert" class="alert alert-success"></div>
+                    {% if message %}
+                        <div class="alert alert-danger" style="display: block;">{{ message }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('signup') }}">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password1">Password</label>
+                            <input type="password" id="password1" name="password1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password2">Confirm Password</label>
+                            <input type="password" id="password2" name="password2" required>
+                        </div>
+
+                        <button type="submit">Sign Up</button>
+                    </form>
+                      <div class="footer-text">
+                                Already have an account?
+                                <a href="/login">Login</a>
+                        </div>
+                </div>
+                
+               
+                
+            
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 NeuroSense. Advancing Brain Health Through AI Technology.</p>
+        <div class="footer-links">
+            <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+            <a href="{{ url_for('terms') }}">Terms of Service</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+        </div>
+    </footer>
+
+    <script>
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step-container').forEach(container => container.classList.remove('active'));
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+        }
+    
+        document.getElementById("email-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const fullName = document.getElementById("full-name").value;
+            const email = document.getElementById("email").value;
+            const alert = document.getElementById("email-alert");
+            alert.textContent = `Sending verification code to ${email}...`;
+            alert.classList.add("alert-info");
+            alert.style.display = "block";
+    
+            fetch('/auth/send-otp-signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ full_name: fullName, email: email })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    sessionStorage.setItem("signupEmail", email);
+                    sessionStorage.setItem("signupFullName", fullName);
+
+                    alert.textContent = `Verification code sent to ${email}`;
+                    alert.className = "alert alert-success";
+                    setTimeout(() => { showStep(2); startCountdown(); document.getElementById("code-1").focus(); }, 1500);
+                } else {
+                    alert.textContent = `Error: ${data.message}`;
+                    alert.className = "alert alert-danger";
+                }
+            })
+            .catch(error => {
+                alert.textContent = 'Something went wrong! Please try again.';
+                alert.className = "alert alert-danger";
+            });
+        });
+    
+        document.getElementById("verification-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const code = Array.from(document.querySelectorAll('.verification-inputs input'))
+                              .map(input => input.value)
+                              .join('');
+            const email = sessionStorage.getItem("signupEmail");
+            const alert = document.getElementById("verification-alert");
+    
+            fetch('/auth/verify-otp-signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, code: code })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert.textContent = "Verification successful!";
+                    alert.className = "alert alert-success";
+                    setTimeout(() => { showStep(3); }, 1000);
+                } else {
+                    alert.textContent = data.message || "Invalid OTP! Please try again.";
+                    alert.className = "alert alert-danger";
+                }
+            })
+            .catch(error => {
+                alert.textContent = 'Error occurred while verifying OTP!';
+                alert.className = "alert alert-danger";
+            });
+        });
+    
+        document.getElementById("password-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const newPassword = document.getElementById("new-password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+            const fullName = sessionStorage.getItem("signupFullName");
+            const email = sessionStorage.getItem("signupEmail");
+            const alert = document.getElementById("password-alert");
+    
+            if (newPassword !== confirmPassword) {
+                alert.textContent = "Passwords do not match!";
+                alert.className = "alert alert-danger";
+                alert.style.display = "block";
+                return;
+            }
+    
+            fetch('/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ full_name: fullName, email: email, password: newPassword })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showStep(4);
+                } else {
+                    alert.textContent = data.message || "Signup failed. Please try again.";
+                    alert.className = "alert alert-danger";
+                    alert.style.display = "block";
+                }
+            })
+            .catch(error => {
+                alert.textContent = 'Error occurred during signup!';
+                alert.className = "alert alert-danger";
+                alert.style.display = "block";
+            });
+        });
+    
+
+        const codeInputs = document.querySelectorAll('.verification-inputs input');
+        codeInputs.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                if (this.value.length === this.maxLength && index < codeInputs.length - 1) {
+                    codeInputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    codeInputs[index - 1].focus();
+                }
+            });
+        });
+    
+        document.getElementById("resend-code").addEventListener("click", function(event) {
+            event.preventDefault();
+            const email = sessionStorage.getItem("signupEmail");
+            const fullName = sessionStorage.getItem("signupFullName");
+            const alert = document.getElementById("verification-alert");
+            if (!email) {
+                alert.textContent = "Email not found. Please restart the signup process.";
+                alert.className = "alert alert-danger";
+                alert.style.display = "block";
+                return;
+            }
+            alert.textContent = "Resending verification code...";
+            alert.className = "alert alert-info";
+            alert.style.display = "block";
+            fetch('/auth/send-otp-signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, full_name: fullName })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert.textContent = "New verification code sent!";
+                    alert.className = "alert alert-success";
+                    startCountdown();
+                } else {
+                    alert.textContent = data.message || "Failed to resend code.";
+                    alert.className = "alert alert-danger";
+                }
+            })
+            .catch(error => {
+                alert.textContent = 'Error occurred while resending code.';
+                alert.className = "alert alert-danger";
+            });
+        });
+    
+        let timerInterval;
+        function startCountdown() {
+            let timer = 5 * 60; // 5 minutes
+            const countdownEl = document.getElementById("countdown");
+            const resendLink = document.getElementById("resend-code");
+
+            resendLink.style.color = "gray";
+            resendLink.style.pointerEvents = "none";
+
+            clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(timer / 60);
+                let seconds = timer % 60;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                countdownEl.textContent = `${minutes}:${seconds}`;
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    countdownEl.textContent = "now";
+                    resendLink.style.color = " #be185d";
+                    resendLink.style.pointerEvents = "auto";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

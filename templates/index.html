@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSense - AI-Powered Brain Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: linear-gradient(135deg,  #fdf2f8 0%, #f8fafc 20%, #fef7ff 40%,#db2777);
+            display: flex;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        
+        .sidebar {
+            width: 60px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar.expanded {
+            width: 250px;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color:#be185d;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-toggle:hover {
+            background-color: #eef2ff;
+        }
+
+        .nav-item {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            color: #64748b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background-color: #eef2ff;
+            color:#be185d;
+        }
+
+        .nav-item.active {
+            background-color:#be185d;
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .nav-text {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar.expanded .nav-text {
+            opacity: 1;
+        }
+
+        
+        .main-content {
+            flex: 1;
+            margin-left: 60px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .sidebar.expanded + .main-content {
+            margin-left: 250px;
+        }
+
+        
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color:#be185d;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover,
+        .header-nav a.active {
+            color:#be185d;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sign-out-btn {
+            background:#be185d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sign-out-btn:hover {
+            background: #1d4ed8;
+        }
+
+        
+        .welcome-section {
+            background:linear-gradient(135deg, #db2777, #be185d);
+            border-radius: 24px;
+            margin: 2rem;
+            padding: 3rem 2rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        
+        .games-container {
+            padding: 2rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-box {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .game-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15);
+            border-color:#be185d;
+        }
+
+        .game-icon {
+            width: 60px;
+            height: 60px;
+            background: #eef2ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color:#be185d;
+            margin-bottom: 1rem;
+        }
+
+        .game-box h3 {
+            color:#be185d;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .game-box p {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .play-btn {
+            background:linear-gradient(135deg, #db2777, #be185d);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .play-btn:hover {
+            background:linear-gradient(135deg, #db2777, #be185d);
+            transform: translateY(-2px);
+        }
+
+        
+        .footer {
+            background-color: #db2777;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.expanded {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar.expanded + .main-content {
+                margin-left: 0;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">≡</button>
+        
+        <a href="{{ url_for('pre_neurosense') }}" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Home</span>
+        </a>
+
+        <a href="{{ url_for('signup') }}" class="nav-item">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Sign Up</span>
+        </a>
+
+        <a href="{{ url_for('games') }}" class="nav-item">
+            <span class="nav-icon">🎮</span>
+            <span class="nav-text">Games</span>
+        </a>
+
+        <a href="{{ url_for('progress') }}" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Progress</span>
+        </a>
+        
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-text">Challenges</span>
+        </a>
+        
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Profile</span>
+        </a>
+        
+        <a href="#" class="nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">Settings</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">NeuroSense</div>
+            <ul class="header-nav">
+                <li><a href="{{ url_for('dashboard') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('games') }}">Games</a></li>
+                <li><a href="{{ url_for('progress') }}">Progress</a></li>
+                <li><a href="#">Leaderboard</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+            <div class="user-menu">
+                <form action="{{ url_for('logout') }}" method="GET">
+                    <button type="submit" class="sign-out-btn">Sign Out</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>Welcome to NeuroSense</h1>
+            <p>Your AI-powered brain training companion</p>
+        </section>
+
+        <!-- Games Container -->
+        <div class="games-container">
+            <div class="games-grid">
+                <!-- Memory Game -->
+                <div class="game-box">
+                    <div class="game-icon">🧩</div>
+                    <h3>Memory Challenge</h3>
+                    <p>Test and improve your memory with engaging pattern recognition games designed to enhance cognitive function.</p>
+                    <a href="{{ url_for('memory_challenge') }}" class="play-btn">Play Now →</a>
+                </div>
+
+                <!-- Attention Game -->
+                <div class="game-box">
+                    <div class="game-icon">🎯</div>
+                    <h3>Focus Training</h3>
+                    <p>Sharpen your attention span and concentration with targeted exercises that challenge your focus abilities.</p>
+                    <button class="play-btn">Coming Soon</button>
+                </div>
+
+                <!-- Processing Speed -->
+                <div class="game-box">
+                    <div class="game-icon">⚡</div>
+                    <h3>Speed Processing</h3>
+                    <p>Enhance your mental processing speed with fast-paced challenges that train quick thinking and reaction time.</p>
+                    <button class="play-btn">Coming Soon</button>
+                </div>
+
+                <!-- Problem Solving -->
+                <div class="game-box">
+                    <div class="game-icon">🔍</div>
+                    <h3>Logic Puzzles</h3>
+                    <p>Develop problem-solving skills with complex puzzles that challenge your analytical and logical thinking.</p>
+                    <button class="play-btn">Coming Soon</button>
+                </div>
+
+                <!-- Language Skills -->
+                <div class="game-box">
+                    <div class="game-icon">📝</div>
+                    <h3>Word Games</h3>
+                    <p>Boost your vocabulary and language processing with word-based challenges and verbal reasoning tasks.</p>
+                    <button class="play-btn">Coming Soon</button>
+                </div>
+
+                <!-- Math Training -->
+                <div class="game-box">
+                    <div class="game-icon">🔢</div>
+                    <h3>Number Sense</h3>
+                    <p>Strengthen mathematical thinking and numerical reasoning with engaging calculation and pattern games.</p>
+                    <button class="play-btn">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 NeuroSense. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('expanded');
+        }
+
+
+        document.querySelectorAll('.game-box').forEach(box => {
+            box.addEventListener('click', function() {
+                const gameTitle = this.querySelector('h3').textContent;
+                alert(`Opening ${gameTitle}...`);
+
+            });
+        });
+
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                
+
+                this.classList.add('active');
+                
+
+                const pageName = this.querySelector('.nav-text').textContent;
+                console.log(`Navigating to ${pageName}`);
+
+            });
+        });
+
+
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+            
+            if (window.innerWidth <= 768 && sidebar.classList.contains('expanded') && 
+                !sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('expanded');
+            }
+        });
+
+
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('expanded');
+            }
+        });
+    </script>
+</body>
+</html>
